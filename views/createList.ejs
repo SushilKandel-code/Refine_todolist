@@ -1,0 +1,26 @@
+<%- include('partials/header.ejs') %>
+
+<section>
+    <h2 class="row d-flex justify-content-center align-items-center fw-bold">Creat a Task</h2>
+  <div class="container py-3 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100">
+      <div class="col col-xl-10">
+        <div class="card">
+          <div class="card-body p-4">
+            <form class="d-flex flex-column justify-content-center align-items-center mb-4" action="/createtask" method="POST">
+              <div data-mdb-input-init class="form-outline w-100 mb-3">
+                <label class="task py-2" for="task">New task</label>
+                <input type="text" name="task" class="form-control" />
+              </div> 
+              <button type="submit" class="btn btn-info" name="addtask">Add</button>
+            </form>
+            
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer.ejs') %>
