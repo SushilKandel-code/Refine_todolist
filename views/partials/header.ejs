@@ -1,49 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous" />
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
-        crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="../../css/syles.css">
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+      crossorigin="anonymous"
+    />
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+      crossorigin="anonymous"
+    ></script>
+    <link rel="stylesheet" href="../../css/syles.css" />
     <title>To do List</title>
-
     <div class="container">
-        <header
-            class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-4 mb-4 border-bottom">
-            <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
-                <li><a href="/" class="nav-link px-4 link-secondary">Home</a></li>
-                <% if(isAuthenticated){ %>
-                    <li><a href="/createlist" data-auth="required" class="nav-link px-4">Make a list</a></li>
-                    <li><a href="/mylist" class="nav-link px-4">My Task</a></li>
-                    <li><a href="/tasklist" class="nav-link px-4">Task List</a></li>
-                    <%}%>
-                    <li><a href="/about" class="nav-link px-4">About</a></li>
-            </ul>
-            <div class="col-md-6 text-end">
+      <header
+        class="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-4 mb-4 border-bottom"
+      >
+        <ul class="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
+          <li><a href="/" class="nav-link px-4 link-secondary">Home</a></li>
+          <% if(isAuthenticated){ %>
+          <li>
+            <a href="/createlist" data-auth="required" class="nav-link px-4"
+              >Make a list</a
+            >
+          </li>
+          <li><a href="/mylist" class="nav-link px-4">My Task</a></li>
+          <li><a href="/tasklist" class="nav-link px-4">Task List</a></li>
+          <%}%>
+          <li><a href="/about" class="nav-link px-4">About</a></li>
+        </ul>
+        <div class="col-md-6 text-end">
+          <% if(isAuthenticated){%>
+          <span class="me-3 text-primary"
+            >Welcome <%= user.email.split('@')[0].toUpperCase() %></span
+          >
+          <button
+            type="button"
+            class="btn btn-outline-danger"
+            onclick="window.location.href='/logout'"
+          >
+            Logout
+          </button>
 
-                <% if(isAuthenticated){%>
-                     <span class="me-3 text-primary">Welcome  <%= user.email.split('@')[0].toUpperCase() %></span>
-                    <button type="button" class="btn btn-outline-danger" onclick="window.location.href='/logout'">
-                        Logout
-                    </button>
-
-                    <%}else{%>
-                        <button role="button" class="btn btn-outline-primary me-3"
-                            onclick="window.location.href='/login'">
-                            Login
-                        </button>
-                        <button role="button" class="btn btn-outline-primary me-3"
-                            onclick="window.location.href='/register'">Register</button>
-                        <%}%>
-
-            </div>
-        </header>
+          <%}else{%>
+          <button
+            role="button"
+            class="btn btn-outline-primary me-3"
+            onclick="window.location.href='/login'"
+          >
+            Login
+          </button>
+          <button
+            role="button"
+            class="btn btn-outline-primary me-3"
+            onclick="window.location.href='/register'"
+          >
+            Register
+          </button>
+          <%}%>
+        </div>
+      </header>
     </div>
-</head>
-
-<body>
+  </head>
+  <body></body>
+</html>

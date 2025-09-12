@@ -28,8 +28,6 @@ app.use(
 app.use(function (req, res, next) {
   res.locals.user = req.session.user || null;
   res.locals.isAuthenticated = !!req.session.user; // Convert to boolean
-  // console.log("Session user:", req.session.user);
-  // console.log("Is authenticated:", res.locals.isAuthenticated);
   next();
 });
 
@@ -86,8 +84,11 @@ app.get("/tasklist", async (req, res) => {
 app.get("/mylist", async (req, res) => {
   const userID = req.session.user.id;
   if (req.session.user) {
-    // const result = await db.query("SELECT * FROM list WHERE auth_id=$1", [userID]);
-    const result = await db.query("SELECT name, task, auth_id FROM list INNER JOIN users ON users.id = list.auth_id WHERE auth_id=$1;", [userID]);
+    // const result = await db.query("SELECT name, task, auth_id FROM list INNER JOIN users ON users.id = list.auth_id WHERE auth_id=$1;", [userID]);
+    const result = await db.query(
+  "SELECT list.id, users.name, list.task, list.auth_id FROM list INNER JOIN users ON users.id = list.auth_id WHERE auth_id = $1;", 
+  [userID]
+);
     if (result) {
       items = result.rows;
       res.render("myList.ejs", {
@@ -220,9 +221,34 @@ app.post("/createtask", (req, res) => {
 
 });
 
+app.post("/delete", async (req, res) => {
+  if(!req.session.user){
+    return res.redirect("/login");
+  }
+  const taskId = req.body.taskId;
+  const userId = req.session.user.id;
+
+  if (!taskId) {
+    console.error(" !! taskId is missing in form submission");
+    return res.redirect("/mylist");
+  }
+
+  try{
+    const result = await db.query("DELETE FROM list WHERE id = $1 AND auth_id = $2",
+      [taskId, userId]);
+     if(result){
+       res.redirect("/mylist");
+     }else{
+      console.log("error deleting task");
+     } 
+   
+  }catch(error){
+    console.error("Error deleting item", error);
+  }
+});
+
 
 // starting server
-
 app.listen(port, () => {
   console.log(`Server starting at ${port}`);
 });
