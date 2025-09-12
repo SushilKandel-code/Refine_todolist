@@ -90,7 +90,7 @@ app.get("/mylist", async (req, res) => {
     const result = await db.query("SELECT name, task, auth_id FROM list INNER JOIN users ON users.id = list.auth_id WHERE auth_id=$1;", [userID]);
     if (result) {
       items = result.rows;
-      res.render("mylist.ejs", {
+      res.render("myList.ejs", {
         listItems: items,
       });
     } else {
